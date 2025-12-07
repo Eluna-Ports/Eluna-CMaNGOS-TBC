@@ -81,6 +81,7 @@ jobs:
         run: |
           LAUNCHER=""
           if command -v sccache >/dev/null; then LAUNCHER="-DCMAKE_C_COMPILER_LAUNCHER=sccache -DCMAKE_CXX_COMPILER_LAUNCHER=sccache"; fi
+          sudo apt-get install libreadline-dev
           cmake -DBUILD_ELUNA=ON -DBoost_ARCHITECTURE=-x64 -DPCH=${{env.USE_PCH}} -DCMAKE_INSTALL_PREFIX=/home/runner/work ${{env.EXTRA_BUILD}}$LAUNCHER -B ${{env.BUILD_DIR}} -S ${{env.REPO_DIR}}
 
       - name: Build
